@@ -76,3 +76,64 @@ conn:drop()
 print("All tables of database dropped!")
 ```
 
+## Data Types
+Every column you define in your model must have a data type. 
+
+### Strings
+```lua
+DBManager.STRING()            -- VARCHAR(255)
+DBManager.STRING(1234)        -- VARCHAR(1234)
+DBManager.TEXT()              -- TEXT
+DBManager.TEXT('tiny')        -- TINYTEXT
+
+DBManager.INTEGER()           -- INT
+DBManager.INTEGER(11)         -- INT(11)
+```
+
+### Boolean
+```lua
+DBManager.BOOLEAN()           -- BOOLEAN
+```
+
+### Numbers
+```lua
+DBManager.INTEGER()           -- INT
+DBManager.INTEGER(11)         -- INT(11)
+
+DBManager.DOUBLE()            -- DOUBLE
+DBManager.DOUBLE(10)          -- DOUBLE(10)
+DBManager.DOUBLE(10,2)        -- DOUBLE(10,2)
+
+DBManager.BIGINT()            -- BIGINT
+DBManager.BIGINT(20)          -- BIGINT(20)
+
+DBManager.FLOAT()             -- FLOAT
+DBManager.FLOAT(10)           -- FLOAT(10)
+DBManager.FLOAT(10,2)         -- FLOAT(10,2)
+
+DBManager.DECIMAL()           -- DECIMAL
+DBManager.DECIMAL(10,2)       -- DECIMAL(10,2)
+```
+
+### Dates
+```lua
+DBManager.DATE                -- DATE
+DBManager.DATETIME            -- DATETIME
+DBManager.TIME                -- TIME
+DBManager.DATEONLY            -- DATEONLY
+```
+
+### Others
+```lua
+DBManager.BLOB()              -- BLOB
+DBManager.BLOB('tiny')        -- TINYBLOB
+```
+
+## UUIDs
+UUID, which stands for Universally Unique Identifier, is a type of identifier that is used to uniquely identify objects or entities. The UUID standard was designed to ensure that these identifiers can be generated in a way that is both globally unique and highly unlikely to be duplicated by chance. UUIDs are commonly used in software development, particularly in distributed systems where data is stored across multiple servers, to ensure that each piece of data is uniquely identifiable.
+
+Provides a resource for this. To use, call the function `DBManager.UUID()`, example:
+
+```lua
+local UUID = DBManager.UUID() -- UUID is a string, example: "12345678-1234-1234-1234-123456789012"
+```
