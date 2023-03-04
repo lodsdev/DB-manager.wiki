@@ -85,9 +85,6 @@ DBManager.STRING()            -- VARCHAR(255)
 DBManager.STRING(1234)        -- VARCHAR(1234)
 DBManager.TEXT()              -- TEXT
 DBManager.TEXT('tiny')        -- TINYTEXT
-
-DBManager.INTEGER()           -- INT
-DBManager.INTEGER(11)         -- INT(11)
 ```
 
 ### Boolean
@@ -97,8 +94,10 @@ DBManager.BOOLEAN()           -- BOOLEAN
 
 ### Numbers
 ```lua
-DBManager.INTEGER()           -- INT
-DBManager.INTEGER(11)         -- INT(11)
+DBManager.INT()               -- INT
+DBManager.INT(11)             -- INT(11)
+
+DBManager.INTEGER()           -- INTEGER
 
 DBManager.DOUBLE()            -- DOUBLE
 DBManager.DOUBLE(10)          -- DOUBLE(10)
@@ -117,16 +116,19 @@ DBManager.DECIMAL(10,2)       -- DECIMAL(10,2)
 
 ### Dates
 ```lua
-DBManager.DATE                -- DATE
-DBManager.DATETIME            -- DATETIME
-DBManager.TIME                -- TIME
-DBManager.DATEONLY            -- DATEONLY
+DBManager.DATE()              -- DATE
+DBManager.DATETIME()          -- DATETIME
+DBManager.TIME()              -- TIME
+DBManager.DATEONLY()          -- DATEONLY
 ```
 
 ### Others
 ```lua
 DBManager.BLOB()              -- BLOB
 DBManager.BLOB('tiny')        -- TINYBLOB
+
+DBManager.BINARY()            -- BINARY
+DBManager.BINARY(1)           -- BINARY(1)
 ```
 
 ## UUIDs
@@ -216,21 +218,6 @@ SELECT id, firstName FROM ...
 
 > **_NOTE:_** You can combine all options too.
 
-### SELECT a specify data
-If you want to get the only 1 data, you can use the findOne method
-```lua
-local lods = Users:findOne({
-    attributes = { "name", "age" },
-    where = { 
-        id = 1 
-    }
-})
-```
-```sql
-SELECT name, age FROM ... WHERE id = 1
-```
-
-
 ## UPDATE queries
 Update queries also accept the `where` option, just like the read queries shown above.
 ```lua
@@ -289,4 +276,43 @@ Model:findAll({ offset = 2 })
 
 -- Skip 5 instances and fetch the 5 after that
 Model:findAll({ offset = 5, limit = 5 })
+```
+
+# Model Querying - Finders
+Finder methods are the ones that generate SELECT queries.
+
+By default, the results of all finder methods are instances of the model class. This means that all data is searched in a local cache.
+
+### `findAll`
+As you may recall from the previous tutorial, the findAll method is used to generate a standard SELECT query that retrieves all entries from a table, unless constrained by a WHERE clause or other similar restrictions.
+
+### `findByPk`
+The findByPk method retrieves a single entry from a table, using the primary key provided as an argument.
+
+```lua
+local user = Users:findByPk(123)
+-- It's primary key is 123
+```
+
+### `findOne`
+The findOne method retrieves the first entry that satisfies the optional query options, if provided.
+
+```lua
+local user = Users:findOne({ where = { name = "LODS" } })
+if (not user) then
+    error("User not found!")
+else
+    print("The name of user is: " user[1].name) -- LODS
+end
+```
+
+# Raw Queries
+As there are often use cases in which it is just easier to execute raw / already prepared SQL queries, you can use the `query` method.
+
+Example:
+```lua
+local conn = DBManager:new({ dialect = "sqlite" })
+
+local result, numAffectedRows, lastInsertId = conn:query("UPDATE users SET age = 20 WHERE name = 'LODS'")
+-- its will execute a dbQuery default
 ```
