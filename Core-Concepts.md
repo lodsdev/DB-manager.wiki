@@ -267,7 +267,6 @@ Users:destroy({
 
 DB Manager provides the `order` option to work with `ORDER BY`
 
-### Ordering
 ```lua
 Model:findAll({
     orderBy = 'id'
