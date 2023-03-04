@@ -1,4 +1,4 @@
-Welcome to the DB Manager wiki!
+Welcome to the DB Manager wiki! (a Lua version inspired by Sequelize)
 
 In this guide, we will be exploring a powerful ORM (Object-Relational Mapping). Whether you're new to Lua or an experienced developer, this wiki will provide you with the necessary knowledge to effectively utilize this tool in your projects. So let's dive in and explore the features and capabilities of this Lua DB Manager!
 
