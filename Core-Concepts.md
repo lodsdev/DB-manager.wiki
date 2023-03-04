@@ -15,7 +15,7 @@ Models can be defined in two equivalent ways in DB Manager:
 
 Let's consider an example to better understand this concept. Suppose we need to create a model that represents a list of bank accounts, which have attributes such as id, name, and balance. In the database, the corresponding table is named Banks.
 
-## Using define method:
+### Using define method:
 ```lua
 -- it's important save the data in a variable
 local conn = DBManager:new({ dialect = "sqlite" })
@@ -55,7 +55,7 @@ Bank:sync()
 print("The table for the Bank model was just (re)created!")
 ```
 
-## Synchronizing all models at once
+### Synchronizing all models at once
 You can use `DBManager:sync()` to automatically synchronize all models. Example:
 ```lua
 local conn = DBManager({ dialect = "sqlite" })
