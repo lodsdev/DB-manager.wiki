@@ -1,1 +1,0 @@
-From here, you should refer to [Core Concepts](https://github.com/lodsdev/DB-manager/wiki/Core-Concepts) to understand more about using the library.
