@@ -47,7 +47,7 @@ To synchronize a model with the database, we can use the model:sync() function. 
 
 > **_NOTE:_** Model synchronization is a critical process as it allows for the preservation of all database data to a local cache table. This feature enables us to optimize our queries by looking at the cache table instead of directly accessing the database.
 
-* Bank:sync() - This creates the table if it doesn't exist (and does nothing if it already exists)
+* `Bank:sync()` - This creates the table if it doesn't exist (and does nothing if it already exists)
 
 Example:
 ```lua
@@ -137,3 +137,10 @@ Provides a resource for this. To use, call the function `DBManager.UUID()`, exam
 ```lua
 local UUID = DBManager.UUID() -- UUID is a string, example: "12345678-1234-1234-1234-123456789012"
 ```
+
+## Column Options
+Apart from specifying the column's data type, allowNull, and defaultValue options as mentioned earlier, several other options can be used when defining a column. Here are some examples:
+```lua
+
+```
+
