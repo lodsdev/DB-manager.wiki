@@ -20,3 +20,19 @@ local conn = DBManager:new({
     database = "test_db_manager",
 })
 ```
+
+## Testing the connection
+You can use the `getConnection()` method to test if the connection is OK:
+```lua
+-- conn was the variable used in the exemple above.
+if (conn:getConnection()) then
+    outputDebugStrin("Connection has been established successfully.", 3)
+else
+    error("Unable to connect to the database.", 2)
+end
+```
+
+## Closing the connection
+DB MAnager will keep the connection by default, and use the same connection for all queries. If you need to close the connection, call `conn:close()`
+
+> **_NOTE:_** Once **conn:close()** has been called, it's impossible to open a new connection. You will need to create a new DB Manager instance to access your database again.
