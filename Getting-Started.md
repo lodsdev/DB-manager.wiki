@@ -26,7 +26,7 @@ You can use the `getConnection()` method to test if the connection is OK:
 ```lua
 -- conn was the variable used in the exemple above.
 if (conn:getConnection()) then
-    outputDebugStrin("Connection has been established successfully.", 3)
+    outputDebugString("Connection has been established successfully.", 3)
 else
     error("Unable to connect to the database.", 2)
 end
