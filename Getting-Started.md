@@ -33,6 +33,6 @@ end
 ```
 
 ## Closing the connection
-DB MAnager will keep the connection by default, and use the same connection for all queries. If you need to close the connection, call `conn:close()`
+DB Manager will keep the connection by default, and use the same connection for all queries. If you need to close the connection, call `conn:close()`
 
 > **_NOTE:_** Once **conn:close()** has been called, it's impossible to open a new connection. You will need to create a new DB Manager instance to access your database again.
