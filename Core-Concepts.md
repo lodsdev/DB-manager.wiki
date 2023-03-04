@@ -141,6 +141,38 @@ local UUID = DBManager.UUID() -- UUID is a string, example: "12345678-1234-1234-
 ## Column Options
 Apart from specifying the column's data type, allowNull, and defaultValue options as mentioned earlier, several other options can be used when defining a column. Here are some examples:
 ```lua
+-- When define a id field, the field will be auto increment and primary key
+id = {
+    type = DBManager.INTEGER(),
+    primaryKey = true,
+    autoIncrement = true
+}
 
+-- Define a text field with not null
+name = {
+    type = DBManager.TEXT(),
+    allowNull = false,
+}
+
+-- Define a cpf field with not null and unique
+cpf = {
+    type = DBManager.TEXT(),
+    allowNull = false,
+    unique = true
+}
+
+-- Define a country field with not null and unique and default value
+country = {
+    type = DBManager.TEXT(),
+    allowNull = false,
+    defaultValue = "Brazil"
+}
+
+-- Define a country field with not null and unique and default value and onUpdate value with a function
+position = {
+    type = DBManager.TEXT(),
+    defaultValue = toJSON({x = 0, y = 0, z = 0}),
+    onUpdate = toJSON({getElementPosition(player)}),
+}
 ```
 
