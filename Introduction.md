@@ -5,19 +5,19 @@ In this guide, we will be exploring a powerful ORM (Object-Relational Mapping). 
 ## Quick Example
 ```lua
 local conn = DBManager:new({
-    dialect = 'mysql',
-    host = 'localhost',
+    dialect = "mysql",
+    host = "localhost",
     port = 3306,
-    username = 'root',
-    password = '123456',
-    database = 'test_db_manager',
+    username = "root",
+    password = "123456",
+    database = "test_db_manager",
 })
 
 if (not conn:getConnection()) then
-    error('DBManager: Connection failed', 2)
+    error("DBManager: Connection failed", 2)
 end
 
-local Users = conn:define('Users', {
+local Users = conn:define("Users", {
     id = {
         type = DBManager.INTEGER,
         allowNull = false,
@@ -31,4 +31,5 @@ local Users = conn:define('Users', {
 })
 
 Users:sync()
+Users:create({ name = "LODS" }) -- create a new user with name LODS.
 ```
