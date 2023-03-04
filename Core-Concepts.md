@@ -176,3 +176,118 @@ position = {
 }
 ```
 
+
+# Model Querying
+DB Manager provides various methods to assist querying your database for data.
+
+This guide will show how to make the standard [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) queries.
+
+## INSERT queries
+A simple example:
+```lua
+-- Creating a new user with name LODS
+local lods = Users:create({ firstName = "LODS", lastName = "Gray" })
+print("LODS auto-generated ID: lods.id)
+```
+```sql
+INSERT INTO ... (`id`, `firstName`, `lastName`) VALUES (1, "LODS", "Gray")
+```
+
+## SELECT queries
+You can read the whole table from the database with the `findAll` method:
+```lua
+local users = Users:findAll()
+iprint("All users:", toJSON(users))
+```
+```sql
+SELECT * FROM ...
+```
+
+### Specifying attributes for SELECT queries
+To select only some attributes, you can use the attributes option:
+```lua
+local users = Users:findAll({
+    attributes = {'id', 'name'}
+})
+```
+```sql
+SELECT id, firstName FROM ...
+```
+
+> **_NOTE:_** You can combine all options too.
+
+### SELECT a specify data
+If you want to get the only 1 data, you can use the findOne method
+```lua
+local lods = Users:findOne({
+    attributes = { "name", "age" },
+    where = { 
+        id = 1 
+    }
+})
+```
+```sql
+SELECT name, age FROM ... WHERE id = 1
+```
+
+
+## UPDATE queries
+Update queries also accept the `where` option, just like the read queries shown above.
+```lua
+-- Change everyone without a name to "LODS"
+Users:update({ name = "LODS" }, {
+    where = {
+        id = 1
+    }
+})
+```
+```sql
+UPDATE ... SET name = "LODS" WHERE id = 1
+```
+
+## DELETE queries
+Delete queries also accept the where option, just like the read queries shown above.
+```lua
+-- Delete everyone named "LODS"
+Users:destroy({
+    where = { name = "LODS" }
+})
+```
+```sql
+DELETE * FROM ... WHERE name = "LODS"
+```
+To destroy everything the TRUNCATE SQL can be used:
+```lua
+-- Truncate the table
+Users:destroy({
+    truncate = true
+})
+```
+## Ordering
+
+DB Manager provides the `order` option to work with `ORDER BY`
+
+### Ordering
+```lua
+Model:findAll({
+    orderBy = 'id'
+    order = 'DESC' -- [ASC|DESC] default: ASC
+})
+```
+```sql
+SELECT * FROM ... ORDER BY id DESC
+```
+
+## Limites and Pagination
+The `limit` and `offset` options allow you to work with limiting / pagination:
+
+```lua
+-- Fetch 4 instances/rows
+Model:findAll({ limit = 4 })
+
+-- Skip 2 instances/rows
+Model:findAll({ offset = 2 })
+
+-- Skip 5 instances and fetch the 5 after that
+Model:findAll({ offset = 5, limit = 5 })
+```
