@@ -23,7 +23,7 @@ local conn = DBManager:new({ dialect = "sqlite" })
 -- it's obrigatory define a primary key
 local Bank = conn:define('Bank', {
     id = {
-        type = DBManager.INTEGER, -- we will use INTEGER because we are using sqlite
+        type = DBManager.INTEGER(), -- we will use INTEGER because we are using sqlite
         primaryKey = true,
         autoIncrement = true
     },
