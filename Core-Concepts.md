@@ -173,8 +173,8 @@ country = {
 -- Define a country field with not null and unique and default value and onUpdate value with a function
 position = {
     type = DBManager.TEXT(),
-    defaultValue = toJSON({x = 0, y = 0, z = 0}),
-    onUpdate = toJSON({getElementPosition(player)}),
+    defaultValue = { x = 0, y = 0, z = 0 },
+    onUpdate = { getElementPosition(player) },
 }
 ```
 
