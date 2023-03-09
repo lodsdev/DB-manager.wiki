@@ -302,7 +302,7 @@ local user = Users:findOne({ where = { name = "LODS" } })
 if (not user) then
     error("User not found!")
 else
-    print("The name of user is: " user[1].name) -- LODS
+    print("The name of user is: " user.name) -- LODS
 end
 ```
 
